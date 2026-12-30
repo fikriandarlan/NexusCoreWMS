@@ -3,6 +3,7 @@ import { api, ApiError } from './api';
 import type { Category, CreateStockMovementPayload, MovementType, Product, StockMovement, User } from './types';
 import LoginPage from './components/LoginPage';
 import Navbar, { type TabKey } from './components/Navbar';
+import StockBarChart from './components/StockBarChart';
 import StatsCards from './components/StatsCards';
 import CatalogSection from './components/CatalogSection';
 import MovementsSection from './components/MovementsSection';
@@ -240,8 +241,7 @@ export default function App() {
   if (!token || !user) {
     return (
       <LoginPage
-        darkMode={darkMode}
-        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        darkMode={false}
         onSubmit={async (email, password) => {
           const res = await api.login(email, password);
           const authToken = res.data.access_token ?? res.data.token;
@@ -257,7 +257,7 @@ export default function App() {
     <div className={`min-h-screen transition-colors ${darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
       {toast && (
         <div
-          className={`fixed bottom-5 right-5 z-50 rounded-xl border px-4 py-3 text-sm font-medium shadow-lg ${
+          className={`fixed top-6 left-1/2 z-[100] animate-toast-in rounded-xl border px-5 py-3 text-sm font-medium shadow-xl ${
             toast.type === 'success'
               ? 'border-emerald-500 bg-emerald-600 text-white'
               : 'border-rose-500 bg-rose-600 text-white'
@@ -286,6 +286,10 @@ export default function App() {
           cacheStatus={cacheStatus}
           darkMode={darkMode}
         />
+
+        {activeTab === 'catalog' && (
+          <StockBarChart darkMode={darkMode} products={products} />
+        )}
 
         {activeTab === 'catalog' && (
           <CatalogSection
@@ -339,6 +343,7 @@ export default function App() {
           <AdminSection
             darkMode={darkMode}
             products={products}
+            categories={categories}
             onAddProduct={() => setProductModalState({ open: true, editing: null })}
             onEditProduct={(p) => setProductModalState({ open: true, editing: p })}
             onDeleteProduct={handleDeleteProduct}

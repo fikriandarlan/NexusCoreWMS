@@ -1,4 +1,4 @@
-﻿package domain
+package domain
 
 import (
 "context"
@@ -53,4 +53,5 @@ Register(ctx context.Context, req RegisterRequest) (*User, error)
 Login(ctx context.Context, req LoginRequest) (*AuthResponse, error)
 GetProfile(ctx context.Context, userID uuid.UUID) (*User, error)
 SeedDefaultAdmin(ctx context.Context, fullName, email, plainPassword string) error
+	SeedDefaultStaff(ctx context.Context, fullName, email, plainPassword string) error
 }

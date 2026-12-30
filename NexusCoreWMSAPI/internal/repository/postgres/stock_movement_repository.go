@@ -77,7 +77,7 @@ func (r *stockMovementRepository) RecordMovement(ctx context.Context, m *domain.
     // 4. Catat ke audit ledger stock_movements
     err = tx.QueryRow(ctx, `
         INSERT INTO stock_movements (
-            product_id, movement_type, quantity, stock_after,
+            product_id, movement_type, quantity_change, stock_after,
             reference_no, condition, notes, created_by
         )
         VALUES ($1, $2, $3, $4, $5, $6, $7, $8)

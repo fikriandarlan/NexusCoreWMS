@@ -55,6 +55,8 @@ Name:        strings.TrimSpace(req.Name),
 Description: strings.TrimSpace(req.Description),
 Price:       req.Price,
 Stock:       req.Stock,
+MinStock:    req.MinStock,
+Location:    strings.TrimSpace(req.Location),
 IsActive:    true,
 }
 
@@ -110,6 +112,8 @@ existing.Name = strings.TrimSpace(req.Name)
 existing.Description = strings.TrimSpace(req.Description)
 existing.Price = req.Price
 existing.Stock = req.Stock
+existing.MinStock = req.MinStock
+existing.Location = strings.TrimSpace(req.Location)
 existing.IsActive = req.IsActive
 
 if err := s.repo.UpdateProduct(ctx, existing); err != nil {

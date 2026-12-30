@@ -128,19 +128,14 @@ export default function Navbar({
           <button
             type="button"
             onClick={onToggleTheme}
-            className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${utilBtnCls}`}
-            aria-label="Ubah mode gelap atau terang"
+            title={darkMode ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+            aria-label={darkMode ? 'Ganti ke Mode Terang' : 'Ganti ke Mode Gelap'}
+            className={`inline-flex h-9 w-9 items-center justify-center rounded-lg border transition-colors ${utilBtnCls}`}
           >
             {darkMode ? (
-              <>
-                <Sun className="h-4 w-4 text-[#F59E0B]" />
-                <span>Mode Terang</span>
-              </>
+              <Sun className="h-4 w-4 text-[#F59E0B]" />
             ) : (
-              <>
-                <Moon className="h-4 w-4 text-[#B45309]" />
-                <span>Mode Gelap</span>
-              </>
+              <Moon className="h-4 w-4 text-[#B45309]" />
             )}
           </button>
 
@@ -168,13 +163,13 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={onLogout}
-                className={`inline-flex items-center gap-1.5 rounded-lg border px-3.5 py-2 text-sm font-semibold transition-opacity hover:opacity-90 ${
+                className={`inline-flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs font-semibold transition-opacity hover:opacity-90 ${
                   darkMode
                     ? 'border-[#881337] bg-[#881337] text-[#FFE4E6]'
                     : 'border-[#FFE4E6] bg-[#FFE4E6] text-[#9F1239]'
                 }`}
               >
-                <LogOut className="h-4 w-4" />
+                <LogOut className="h-3.5 w-3.5" />
                 Keluar
               </button>
             </>

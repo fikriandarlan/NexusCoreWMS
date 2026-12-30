@@ -1,16 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { Box, Eye, EyeOff, Lock, LogIn, Mail, Moon, Sun } from 'lucide-react';
+import { Box, Eye, EyeOff, Lock, LogIn, Mail } from 'lucide-react';
 
 interface LoginPageProps {
   darkMode: boolean;
-  onToggleTheme: () => void;
   onSubmit: (email: string, password: string) => Promise<void>;
   error?: string | null;
 }
 
 export default function LoginPage({
   darkMode,
-  onToggleTheme,
   onSubmit,
   error,
 }: LoginPageProps) {
@@ -44,28 +42,6 @@ export default function LoginPage({
     <div className={`flex min-h-screen flex-col transition-colors ${bgCls}`}>
       {/* Top right theme toggle */}
       <div className="flex justify-end p-6">
-        <button
-          type="button"
-          onClick={onToggleTheme}
-          className={`inline-flex items-center gap-2 rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors ${
-            darkMode
-              ? 'border-[#353445] bg-[#1B1B27] text-[#E4E1EE] hover:bg-[#242332]'
-              : 'border-[#C7C4D8] bg-white text-[#1B1B24] hover:bg-[#ECE9F6]'
-          }`}
-          aria-label="Ubah mode gelap atau terang"
-        >
-          {darkMode ? (
-            <>
-              <Sun className="h-4 w-4 text-[#F59E0B]" />
-              <span>Mode Terang</span>
-            </>
-          ) : (
-            <>
-              <Moon className="h-4 w-4 text-[#B45309]" />
-              <span>Mode Gelap</span>
-            </>
-          )}
-        </button>
       </div>
 
       {/* Centered Login Card */}

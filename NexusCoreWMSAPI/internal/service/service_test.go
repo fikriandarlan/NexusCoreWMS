@@ -1,4 +1,4 @@
-﻿package service_test
+package service_test
 
 import (
 "context"
@@ -135,8 +135,8 @@ Password: "StrongPassword123",
 if err != nil {
 t.Fatalf("expected no error on register, got %v", err)
 }
-if user.Role != "user" {
-t.Errorf("expected default role 'user', got %s", user.Role)
+if user.Role != "staff" {
+t.Errorf("expected default role 'staff', got %s", user.Role)
 }
 
 // Duplicate email test

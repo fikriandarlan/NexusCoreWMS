@@ -1,4 +1,4 @@
-﻿package service
+package service
 
 import (
 "context"
@@ -36,7 +36,7 @@ user := &domain.User{
 FullName:     strings.TrimSpace(req.FullName),
 Email:        email,
 PasswordHash: hashedPassword,
-Role:         "user",
+Role:         "staff",
 }
 
 if err := s.userRepo.Create(ctx, user); err != nil {
@@ -106,4 +106,27 @@ PasswordHash: hashedPassword,
 Role:         "admin",
 }
 return s.userRepo.Create(ctx, admin)
+}
+
+func (s *authService) SeedDefaultStaff(ctx context.Context, fullName, email, plainPassword string) error {
+    normalizedEmail := strings.ToLower(strings.TrimSpace(email))
+    _, err := s.userRepo.GetByEmail(ctx, normalizedEmail)
+    if err == nil {
+        return nil
+    }
+
+    hashedPassword, err := security.HashPassword(plainPassword)
+    if err != nil {
+        return err
+    }
+
+    user := &domain.User{
+        ID:           uuid.New(),
+        FullName:     strings.TrimSpace(fullName),
+        Email:        normalizedEmail,
+        PasswordHash: hashedPassword,
+        Role:         "staff",
+    }
+
+    return s.userRepo.Create(ctx, user)
 }

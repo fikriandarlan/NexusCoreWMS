@@ -76,6 +76,12 @@ logger.Warn("failed to seed default admin", "error", err)
 logger.Info("default admin account verified", "email", "admin@nexuscore.com")
 }
 
+	if err := authService.SeedDefaultStaff(ctx, "Staff Gudang", "staff@nexuscore.com", "Staff123!"); err != nil {
+		logger.Warn("failed to seed default staff", "error", err)
+	} else {
+		logger.Info("default staff account verified", "email", "staff@nexuscore.com")
+	}
+
 if err := inventoryService.SeedDefaultCatalog(ctx); err != nil {
 logger.Warn("failed to seed default catalog", "error", err)
 } else {
