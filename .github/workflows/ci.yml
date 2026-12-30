@@ -1,4 +1,4 @@
-﻿name: Fullstack CI Pipeline
+name: Fullstack CI Pipeline
 
 on:
   push:
@@ -12,14 +12,14 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./NexusCoreInventoryOrderAPI
+        working-directory: ./NexusCoreWMSAPI
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-go@v5
         with:
-          go-version-file: NexusCoreInventoryOrderAPI/go.mod
+          go-version-file: NexusCoreWMSAPI/go.mod
           cache: true
-          cache-dependency-path: NexusCoreInventoryOrderAPI/go.sum
+          cache-dependency-path: NexusCoreWMSAPI/go.sum
       - run: go mod verify
       - run: go vet ./...
       - run: go test -v -race ./...
@@ -30,13 +30,13 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: ./NexusCoreInventoryOrderWeb
+        working-directory: ./NexusCoreWMSWeb
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: NexusCoreInventoryOrderWeb/package-lock.json
+          cache-dependency-path: NexusCoreWMSWeb/package-lock.json
       - run: npm ci
       - run: npm run build

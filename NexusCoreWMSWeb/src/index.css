@@ -1,0 +1,19 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Wix Madefor Display", sans-serif;
+  --font-body: "Radio Canada Big", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+body {
+  font-family: "Radio Canada Big", sans-serif;
+}
+
+h1, h2, h3, .font-headline {
+  font-family: "Wix Madefor Display", sans-serif;
+}
+
+.font-mono {
+  font-family: "Source Code Pro", monospace;
+}

@@ -52,7 +52,7 @@ services:
 
   backend:
     build:
-      context: ./NexusCoreInventoryOrderAPI
+      context: ./NexusCoreWMSAPI
       dockerfile: Dockerfile
     container_name: nexuscore_backend
     restart: unless-stopped
@@ -83,7 +83,7 @@ services:
 
   frontend:
     build:
-      context: ./NexusCoreInventoryOrderWeb
+      context: ./NexusCoreWMSWeb
       dockerfile: Dockerfile
       args:
         VITE_API_BASE_URL: ${VITE_API_BASE_URL}
