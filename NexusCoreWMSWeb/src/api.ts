@@ -1,5 +1,6 @@
 import type {
   ApiResponse,
+  AuditLog,
   AuthResponse,
   Category,
   CreateStockMovementPayload,
@@ -132,4 +133,41 @@ export const api = {
       { method: 'POST', body: JSON.stringify(payload) },
       token
     ),
+
+  // Admin: User Management
+  listUsers: (token: string) => request<User[]>('/admin/users', {}, token),
+  createStaffUser: (token: string, payload: { full_name: string; email: string; password: string }) =>
+    request<User>(
+      '/admin/users',
+      { method: 'POST', body: JSON.stringify(payload) },
+      token
+    ),
+  updateUserPassword: (token: string, id: string, password: string) =>
+    request<null>(
+      `/admin/users/${id}/password`,
+      { method: 'PATCH', body: JSON.stringify({ password }) },
+      token
+    ),
+  updateUserStatus: (token: string, id: string, is_active: boolean) =>
+    request<User>(
+      `/admin/users/${id}/status`,
+      { method: 'PATCH', body: JSON.stringify({ is_active }) },
+      token
+    ),
+  deleteUser: (token: string, id: string) =>
+    request<null>(`/admin/users/${id}`, { method: 'DELETE' }, token),
+
+  // Admin: Audit Logs
+  listAuditLogs: (
+    token: string,
+    params?: { action?: string; entity_type?: string; user_id?: string; limit?: number }
+  ) => {
+    const query = new URLSearchParams();
+    if (params?.action) query.set('action', params.action);
+    if (params?.entity_type) query.set('entity_type', params.entity_type);
+    if (params?.user_id) query.set('user_id', params.user_id);
+    if (params?.limit) query.set('limit', String(params.limit));
+    const qs = query.toString();
+    return request<AuditLog[]>(`/admin/audit-logs${qs ? `?${qs}` : ''}`, {}, token);
+  },
 };

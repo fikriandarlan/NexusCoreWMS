@@ -341,6 +341,7 @@ export default function App() {
 
         {activeTab === 'admin' && user?.role === 'admin' && (
           <AdminSection
+            token={token}
             darkMode={darkMode}
             products={products}
             categories={categories}
