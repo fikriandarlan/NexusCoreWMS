@@ -88,7 +88,10 @@ logger.Warn("failed to seed default catalog", "error", err)
 logger.Info("default inventory catalog verified")
 }
 
-authHandler := httphandler.NewAuthHandler(authService, validate)
+auditLogRepo := postgres.NewAuditLogRepository(pgPool)
+	auditLogService := service.NewAuditLogService(auditLogRepo, logger)
+	auditLogHandler := httphandler.NewAuditLogHandler(auditLogService)
+	authHandler := httphandler.NewAuthHandler(authService, validate, auditLogService)
 inventoryHandler := httphandler.NewInventoryHandler(inventoryService, validate)
 stockMovementHandler := httphandler.NewStockMovementHandler(stockMovementService, validate)
 
@@ -130,6 +133,7 @@ response.Success(w, http.StatusOK, "NexusCore WMS API is healthy", map[string]in
 })
 
 authHandler.RegisterRoutes(r, cfg.JWTSecret)
+		auditLogHandler.RegisterRoutes(r, cfg.JWTSecret)
 inventoryHandler.RegisterRoutes(r, cfg.JWTSecret)
 stockMovementHandler.RegisterRoutes(r, cfg.JWTSecret)
 })

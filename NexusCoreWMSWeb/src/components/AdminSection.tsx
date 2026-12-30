@@ -2,8 +2,11 @@ import { useMemo, useState, type FormEvent } from 'react';
 import { Pencil, Plus, Save, Search, Trash2 } from 'lucide-react';
 import type { Category, Product } from '../types';
 import { formatRupiah } from '../utils/format';
+import UserManagementPanel from './UserManagementPanel';
+import AuditLogPanel from './AuditLogPanel';
 
 interface AdminSectionProps {
+  token: string;
   darkMode: boolean;
   products: Product[];
   categories: Category[];
@@ -15,6 +18,7 @@ interface AdminSectionProps {
 }
 
 export default function AdminSection({
+  token,
   darkMode,
   products,
   categories,
@@ -24,6 +28,9 @@ export default function AdminSection({
   onCreateCategory,
   onEditCategory,
 }: AdminSectionProps) {
+  const [subTab, setSubTab] = useState<'master' | 'users' | 'audit'>('master');
+  const [toast, setToast] = useState<{ msg: string; type: 'success' | 'error' } | null>(null);
+  const onNotify = (msg: string, type: 'success' | 'error' = 'success') => { setToast({ msg, type }); setTimeout(() => setToast(null), 3000); };
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [catName, setCatName] = useState('');
@@ -86,6 +93,67 @@ export default function AdminSection({
   const activeCount = products.filter((p) => p.is_active !== false).length;
 
   return (
+    <div className="space-y-4">
+      {toast && (
+        <div
+          className={`fixed top-5 left-1/2 z-[100] -translate-x-1/2 rounded-lg border px-4 py-2 text-xs font-medium shadow-lg ${
+            toast.type === 'error'
+              ? 'border-rose-500/40 bg-rose-600 text-white'
+              : 'border-emerald-500/40 bg-emerald-600 text-white'
+          }`}
+        >
+          {toast.msg}
+        </div>
+      )}
+
+      <div className={`inline-flex flex-wrap gap-1.5 rounded-xl border p-1 ${subBarCls}`}>
+        <button
+          type="button"
+          onClick={() => setSubTab('master')}
+          className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+            subTab === 'master'
+              ? 'bg-[#5B4CE6] text-white shadow-sm'
+              : darkMode
+              ? 'text-[#B4B2C4] hover:text-white'
+              : 'text-[#5E5C73] hover:text-[#1B1B24]'
+          }`}
+        >
+          Produk & Kategori
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubTab('users')}
+          className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+            subTab === 'users'
+              ? 'bg-[#5B4CE6] text-white shadow-sm'
+              : darkMode
+              ? 'text-[#B4B2C4] hover:text-white'
+              : 'text-[#5E5C73] hover:text-[#1B1B24]'
+          }`}
+        >
+          Manajemen User
+        </button>
+        <button
+          type="button"
+          onClick={() => setSubTab('audit')}
+          className={`rounded-lg px-3.5 py-2 text-xs font-semibold transition ${
+            subTab === 'audit'
+              ? 'bg-[#5B4CE6] text-white shadow-sm'
+              : darkMode
+              ? 'text-[#B4B2C4] hover:text-white'
+              : 'text-[#5E5C73] hover:text-[#1B1B24]'
+          }`}
+        >
+          Audit Log
+        </button>
+      </div>
+
+      {subTab === 'users' ? (
+        <UserManagementPanel token={token} darkMode={darkMode} onNotify={onNotify} />
+      ) : subTab === 'audit' ? (
+        <AuditLogPanel token={token} darkMode={darkMode} onNotify={onNotify} />
+      ) : (
+        <>
     <section
       aria-label="Panel Administrasi Master Data"
       className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12"
@@ -341,5 +409,8 @@ export default function AdminSection({
         </article>
       </aside>
     </section>
+        </>
+      )}
+    </div>
   );
 }

@@ -2,7 +2,8 @@ export interface User {
   id: string;
   full_name: string;
   email: string;
-  role: 'admin' | 'user';
+  role: 'admin' | 'staff' | 'user';
+  is_active?: boolean;
   created_at?: string;
 }
 
@@ -70,4 +71,16 @@ export interface ApiResponse<T> {
   message: string;
   data: T;
   error?: unknown;
+}
+export interface AuditLog {
+  id: string;
+  user_id?: string | null;
+  user_name: string;
+  user_email: string;
+  action: string;
+  entity_type: string;
+  entity_id: string;
+  before_data?: Record<string, unknown> | null;
+  after_data?: Record<string, unknown> | null;
+  created_at: string;
 }
