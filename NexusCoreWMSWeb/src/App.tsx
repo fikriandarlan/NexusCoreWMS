@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { api, ApiError } from './api';
 import type { Category, CreateStockMovementPayload, MovementType, Product, StockMovement, User } from './types';
+import LoginPage from './components/LoginPage';
 import Navbar, { type TabKey } from './components/Navbar';
 import StatsCards from './components/StatsCards';
 import CatalogSection from './components/CatalogSection';
@@ -235,6 +236,22 @@ export default function App() {
       showToast('error', err instanceof ApiError ? err.message : 'Gagal menambah kategori');
     }
   };
+
+  if (!token || !user) {
+    return (
+      <LoginPage
+        darkMode={darkMode}
+        onToggleTheme={() => setDarkMode((prev) => !prev)}
+        onSubmit={async (email, password) => {
+          const res = await api.login(email, password);
+          const authToken = res.data.access_token ?? res.data.token;
+          localStorage.setItem(TOKEN_KEY, authToken);
+          setToken(authToken);
+          setUser(res.data.user);
+        }}
+      />
+    );
+  }
 
   return (
     <div className={`min-h-screen transition-colors ${darkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'}`}>
