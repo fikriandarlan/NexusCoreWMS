@@ -78,7 +78,7 @@ export default function ProductModal({
         <form onSubmit={handleSubmit} className="space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>SKU</label>
+              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>SKU <span className="text-rose-500">*</span></label>
               <input
                 required
                 disabled={!!editingProduct}
@@ -89,7 +89,7 @@ export default function ProductModal({
               />
             </div>
             <div>
-              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Kategori</label>
+              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Kategori <span className="text-rose-500">*</span></label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
@@ -106,7 +106,7 @@ export default function ProductModal({
           </div>
 
           <div>
-            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Nama Produk</label>
+            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Nama Produk <span className="text-rose-500">*</span></label>
             <input
               required
               value={name}
@@ -127,7 +127,7 @@ export default function ProductModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Harga Satuan (Rp)</label>
+              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Harga Satuan (Rp) <span className="text-rose-500">*</span></label>
               <input
                 required
                 value={priceText}
@@ -137,7 +137,7 @@ export default function ProductModal({
               />
             </div>
             <div>
-              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Lokasi Rak / Bin</label>
+              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Lokasi Rak / Bin <span className="text-rose-500">*</span></label>
               <input
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -149,7 +149,7 @@ export default function ProductModal({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Stok</label>
+              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Stok <span className="text-rose-500">*</span></label>
               <input
                 required
                 type="number"
@@ -160,7 +160,7 @@ export default function ProductModal({
               />
             </div>
             <div>
-              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Batas Min. Stok</label>
+              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Batas Min. Stok <span className="text-rose-500">*</span></label>
               <input
                 required
                 type="number"

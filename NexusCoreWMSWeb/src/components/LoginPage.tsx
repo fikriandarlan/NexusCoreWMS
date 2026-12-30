@@ -1,10 +1,24 @@
 import { useState, type FormEvent } from 'react';
-import { Box, Eye, EyeOff, Lock, LogIn, Mail } from 'lucide-react';
+import { AlertCircle, Box, Eye, EyeOff, Lock, LogIn, Mail } from 'lucide-react';
 
 interface LoginPageProps {
   darkMode: boolean;
   onSubmit: (email: string, password: string) => Promise<void>;
   error?: string | null;
+}
+
+function formatLoginError(raw: string): string {
+  const lower = raw.toLowerCase();
+  if (lower.includes('invalid email or password') || lower.includes('401') || lower.includes('unauthorized')) {
+    return 'Email atau password yang Anda masukkan salah.';
+  }
+  if (lower.includes('deactivated') || lower.includes('inactive') || lower.includes('nonaktif') || lower.includes('403')) {
+    return 'Akun Anda telah dinonaktifkan. Silakan hubungi Super Admin.';
+  }
+  if (lower.includes('failed to fetch') || lower.includes('network')) {
+    return 'Tidak dapat terhubung ke server. Pastikan backend sedang berjalan.';
+  }
+  return raw;
 }
 
 export default function LoginPage({
@@ -16,6 +30,9 @@ export default function LoginPage({
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+  const [localError, setLocalError] = useState<string | null>(null);
+
+  const displayError = localError || (error ? formatLoginError(error) : null);
 
   const bgCls = darkMode
     ? 'bg-[#0E0D16] text-[#E4E1EE]'
@@ -23,16 +40,38 @@ export default function LoginPage({
   const cardCls = darkMode
     ? 'border-[#353445] bg-[#161520]'
     : 'border-[#C7C4D8] bg-white';
-  const inputCls = darkMode
-    ? 'border-[#353445] bg-[#1B1B27] text-[#E4E1EE] placeholder:text-[#777587] focus:border-[#C3C0FF]'
-    : 'border-[#C7C4D8] bg-[#F3F1FA] text-[#1B1B24] placeholder:text-[#777587] focus:border-[#3525CD]';
+  const inputBaseCls = darkMode
+    ? 'bg-[#1B1B27] text-[#E4E1EE] placeholder:text-[#777587]'
+    : 'bg-[#F3F1FA] text-[#1B1B24] placeholder:text-[#777587]';
+  const inputBorderCls = displayError
+    ? darkMode
+      ? 'border-rose-500/80 focus:border-rose-400'
+      : 'border-rose-400 focus:border-rose-500'
+    : darkMode
+    ? 'border-[#353445] focus:border-[#C3C0FF]'
+    : 'border-[#C7C4D8] focus:border-[#3525CD]';
   const mutedText = darkMode ? 'text-[#B4B2C4]' : 'text-[#464555]';
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    setLocalError(null);
+
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !password) {
+      setLocalError('Email dan password wajib diisi.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setLocalError('Format email tidak valid.');
+      return;
+    }
+
     setSubmitting(true);
     try {
-      await onSubmit(email.trim(), password);
+      await onSubmit(trimmedEmail, password);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Gagal masuk. Silakan coba lagi.';
+      setLocalError(formatLoginError(msg));
     } finally {
       setSubmitting(false);
     }
@@ -40,11 +79,8 @@ export default function LoginPage({
 
   return (
     <div className={`flex min-h-screen flex-col transition-colors ${bgCls}`}>
-      {/* Top right theme toggle */}
-      <div className="flex justify-end p-6">
-      </div>
+      <div className="flex justify-end p-6" />
 
-      {/* Centered Login Card */}
       <main className="flex flex-1 items-center justify-center px-6 pb-16">
         <div className={`w-full max-w-md rounded-2xl border p-8 shadow-sm ${cardCls}`}>
           {/* Brand */}
@@ -59,24 +95,25 @@ export default function LoginPage({
           </div>
 
           {/* Error Banner */}
-          {error && (
+          {displayError && (
             <div
               role="alert"
-              className={`mb-5 rounded-xl border px-4 py-3 text-xs font-medium ${
+              className={`mb-5 flex items-start gap-2.5 rounded-xl border px-4 py-3 text-xs font-medium ${
                 darkMode
-                  ? 'border-[#881337] bg-[#881337]/40 text-[#FFE4E6]'
-                  : 'border-[#FFE4E6] bg-[#FFE4E6] text-[#9F1239]'
+                  ? 'border-rose-500/40 bg-rose-950/50 text-rose-200'
+                  : 'border-rose-200 bg-rose-50 text-rose-700'
               }`}
             >
-              {error}
+              <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-rose-500" />
+              <span>{displayError}</span>
             </div>
           )}
 
           {/* Form */}
-          <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+          <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="login-email" className="text-xs font-semibold">
-                Email
+                Email <span className="text-rose-500">*</span>
               </label>
               <div className="relative flex items-center">
                 <Mail className={`pointer-events-none absolute left-3 h-4 w-4 ${mutedText}`} />
@@ -86,16 +123,19 @@ export default function LoginPage({
                   required
                   autoComplete="email"
                   value={email}
-                  onChange={(e) => setEmail(e.target.value)}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                    if (localError) setLocalError(null);
+                  }}
                   placeholder="admin@nexuscore.com"
-                  className={`w-full rounded-lg border py-2.5 pl-10 pr-4 text-sm outline-none transition-colors ${inputCls}`}
+                  className={`w-full rounded-lg border py-2.5 pl-10 pr-4 text-sm outline-none transition-colors ${inputBaseCls} ${inputBorderCls}`}
                 />
               </div>
             </div>
 
             <div className="flex flex-col gap-1.5">
               <label htmlFor="login-password" className="text-xs font-semibold">
-                Password
+                Password <span className="text-rose-500">*</span>
               </label>
               <div className="relative flex items-center">
                 <Lock className={`pointer-events-none absolute left-3 h-4 w-4 ${mutedText}`} />
@@ -105,9 +145,12 @@ export default function LoginPage({
                   required
                   autoComplete="current-password"
                   value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+                  onChange={(e) => {
+                    setPassword(e.target.value);
+                    if (localError) setLocalError(null);
+                  }}
                   placeholder="Masukkan password"
-                  className={`w-full rounded-lg border py-2.5 pl-10 pr-10 text-sm outline-none transition-colors ${inputCls}`}
+                  className={`w-full rounded-lg border py-2.5 pl-10 pr-10 text-sm outline-none transition-colors ${inputBaseCls} ${inputBorderCls}`}
                 />
                 <button
                   type="button"

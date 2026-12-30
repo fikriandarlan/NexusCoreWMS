@@ -242,7 +242,7 @@ export default function UserManagementPanel({ token, darkMode, onNotify }: UserM
             </div>
             <form onSubmit={handleCreate} className="space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-medium">Nama Lengkap</label>
+                <label className="mb-1 block text-xs font-medium">Nama Lengkap <span className="text-rose-500">*</span></label>
                 <input
                   type="text"
                   required
@@ -254,7 +254,7 @@ export default function UserManagementPanel({ token, darkMode, onNotify }: UserM
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium">Email</label>
+                <label className="mb-1 block text-xs font-medium">Email <span className="text-rose-500">*</span></label>
                 <input
                   type="email"
                   required
@@ -265,7 +265,7 @@ export default function UserManagementPanel({ token, darkMode, onNotify }: UserM
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-medium">Password Awal</label>
+                <label className="mb-1 block text-xs font-medium">Password Awal <span className="text-rose-500">*</span></label>
                 <input
                   type="password"
                   required
@@ -315,7 +315,7 @@ export default function UserManagementPanel({ token, darkMode, onNotify }: UserM
             </p>
             <form onSubmit={handleResetPassword} className="space-y-3">
               <div>
-                <label className="mb-1 block text-xs font-medium">Password Baru</label>
+                <label className="mb-1 block text-xs font-medium">Password Baru <span className="text-rose-500">*</span></label>
                 <input
                   type="password"
                   required

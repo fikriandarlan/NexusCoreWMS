@@ -60,7 +60,7 @@ export default function MovementModal({
 
         <form onSubmit={handleSubmit} className="space-y-3">
           <div>
-            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Tipe Mutasi</label>
+            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Tipe Mutasi <span className="text-rose-500">*</span></label>
             <select
               value={mvType}
               onChange={(e) => setMvType(e.target.value as MovementType)}

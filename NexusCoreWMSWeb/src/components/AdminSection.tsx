@@ -327,7 +327,7 @@ export default function AdminSection({
           <form onSubmit={handleSaveCategory} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="cat-name" className="text-xs font-medium">
-                Nama Kategori
+                Nama Kategori <span className="text-rose-500">*</span>
               </label>
               <input
                 id="cat-name"

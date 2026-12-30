@@ -39,7 +39,7 @@ export default function AuthModal({ darkMode, onClose, onSubmit }: AuthModalProp
         <form onSubmit={handleSubmit} className="space-y-3">
           {mode === 'register' && (
             <div>
-              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Nama Lengkap</label>
+              <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Nama Lengkap <span className="text-rose-500">*</span></label>
               <input
                 required
                 value={fullName}
@@ -49,7 +49,7 @@ export default function AuthModal({ darkMode, onClose, onSubmit }: AuthModalProp
             </div>
           )}
           <div>
-            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Email</label>
+            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Email <span className="text-rose-500">*</span></label>
             <input
               required
               type="email"
@@ -59,7 +59,7 @@ export default function AuthModal({ darkMode, onClose, onSubmit }: AuthModalProp
             />
           </div>
           <div>
-            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Password</label>
+            <label className={`mb-1 block text-xs font-medium ${mutedText}`}>Password <span className="text-rose-500">*</span></label>
             <input
               required
               type="password"
