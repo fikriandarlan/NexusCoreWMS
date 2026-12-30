@@ -15,14 +15,16 @@ import (
 )
 
 type StockMovementHandler struct {
-    service  domain.StockMovementService
-    validate *validator.Validate
+    service         domain.StockMovementService
+    validate        *validator.Validate
+    auditLogService domain.AuditLogService
 }
 
-func NewStockMovementHandler(service domain.StockMovementService, validate *validator.Validate) *StockMovementHandler {
+func NewStockMovementHandler(service domain.StockMovementService, validate *validator.Validate, auditLogService domain.AuditLogService) *StockMovementHandler {
     return &StockMovementHandler{
-        service:  service,
-        validate: validate,
+        service:         service,
+        validate:        validate,
+        auditLogService: auditLogService,
     }
 }
 
@@ -71,6 +73,10 @@ func (h *StockMovementHandler) RecordMovement(w http.ResponseWriter, r *http.Req
             response.Error(w, http.StatusInternalServerError, "failed to record stock movement", err.Error())
         }
         return
+    }
+
+    if h.auditLogService != nil {
+        h.auditLogService.Record(r.Context(), &userID, claims.Email, claims.Email, "STOCK_MOVEMENT", "stock_movement", recorded.ID.String(), nil, recorded)
     }
 
     response.Success(w, http.StatusCreated, "stock movement recorded successfully", recorded)
